@@ -1,0 +1,19 @@
+# Step 5: safe shutdown when the car's power goes (Waveshare UPS HAT E, dms.ups_watch).
+# A system service (root: only root may shut the Pi down). PROJECT is filled in by
+# ./scripts/autostart.sh when it installs this file.
+[Unit]
+Description=DMS power watch - safe shutdown when the car's power goes
+# (no After=multi-user.target: multi-user.target waits for this unit - that would be a loop)
+
+[Service]
+Type=simple
+WorkingDirectory=PROJECT
+ExecStart=PROJECT/.venv/bin/python -u -m dms.ups_watch --watch
+Restart=always
+RestartSec=5
+# its lines also go to a file that survives the shutdown: logs/ups_watch.txt
+StandardOutput=append:PROJECT/logs/ups_watch.txt
+StandardError=inherit
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+{
+  "width": 1280,
+  "height": 720,
+  "focal_px": 545.6349206349206,
+  "horizon_y": 466.6,
+  "center_x": 708.4,
+  "camera_height_m": 1.28,
+  "samples": [],
+  "fitted": false,
+  "rotate_180": false,
+  "lens": "wide",
+  "saved": "2026-11-30T10:57:12",
+  "horizon_source": "lanes"
+}

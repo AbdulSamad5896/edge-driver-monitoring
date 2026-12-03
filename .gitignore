@@ -1,0 +1,52 @@
+# .gitignore - files and folders git must NEVER track or upload to GitHub.
+
+# --- Python virtual environment (rebuilt on each machine, never shared) ---
+.venv/
+
+# --- Python's automatic caches and build leftovers ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# --- Big or private runtime data (keep the folder, ignore its contents) ---
+models/*
+!models/.gitkeep
+recordings/*
+!recordings/.gitkeep
+logs/*
+!logs/.gitkeep
+# 0.9.0: enrolled drivers' face embeddings - private, never on GitHub
+data/drivers/
+data/drivers_*/
+# 0.9.2: the portal link (a secret token) and the upload outbox
+data/portal/
+# 0.9.2: the portal server's own virtual environment (on the Mac)
+portal/server/.venv/
+
+# 0.9.7: HailoRT writes its own log here
+hailort.log
+
+# --- Video files, wherever they appear ---
+*.h264
+*.mp4
+*.mkv
+
+# --- Secrets (passwords, API keys) - never on GitHub ---
+.env
+*.pem
+*.key
+
+# --- Operating system junk ---
+.DS_Store
+Thumbs.db
+
+# 0.9.9 part 6b (repo cleanup): training data and old test pictures stay on the Pi only
+datasets/
+record_*
+hailort.*.log
+# what the road camera's auto-calibration learned (per car, per mount)
+config/road_autocal.json

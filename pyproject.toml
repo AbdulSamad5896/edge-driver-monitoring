@@ -1,0 +1,54 @@
+# pyproject.toml - the single "ID card" for this Python project.
+# It tells pip how to install the project and tells our tools (pytest, ruff) how to behave.
+
+[build-system]
+# Which tool builds/installs our package. setuptools is the long-standing standard.
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dms"
+version = "0.9.2"
+description = "Driver Monitoring System (DMS) on Raspberry Pi 5 + Hailo-8 AI HAT+"
+readme = "README.md"
+requires-python = ">=3.11"
+# Runtime libraries the DMS needs. On the Pi both are ALREADY installed by apt (as
+# python3-numpy and python3-pil, which picamera2 itself needs), so pip only checks them.
+# The low minimums match Raspberry Pi OS Bookworm, so pip never replaces the apt copies.
+# OpenCV (import cv2) and HailoRT (import hailo_platform) are needed too, but they come
+# from apt (python3-opencv, hailo-all) and are deliberately NOT listed here: pip would
+# install a second, different copy into the venv.
+dependencies = [
+    "numpy>=1.24",    # images are numpy arrays
+    "pillow>=9.4",    # saves JPEG snapshots
+    "pyserial>=3.5",  # the wired OBD adapter: a USB serial port (wired OBD update)
+    "onnxruntime>=1.20",  # the belt network (0.7.11): runs the two cut networks on the CPU
+]
+
+[project.optional-dependencies]
+# Tools only developers need (not the car). Installed with:  pip install -e ".[dev]"
+dev = [
+    "pytest>=8.0",   # runs our automated tests
+    "ruff>=0.6",     # checks code style and common mistakes ("linter") and formats code
+]
+
+[tool.setuptools.packages.find]
+# Our importable code lives in src/ (the "src layout").
+where = ["src"]
+
+[tool.pytest.ini_options]
+# Where pytest looks for tests, and show a short summary of anything not passed.
+testpaths = ["tests"]
+addopts = "-ra"
+# Labels for groups of tests. Use them with -m, for example:  pytest -m "not hardware"
+markers = [
+    "hardware: needs the real camera or Hailo-8 (skipped automatically if absent)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+# E/F = classic errors, I = import order, B = likely bugs, UP = modern Python syntax
+select = ["E", "F", "I", "B", "UP"]

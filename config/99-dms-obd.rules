@@ -1,0 +1,8 @@
+# udev rule for the DMS's wired OBD adapter (wired OBD update, 0.7.3).
+# Copy to /etc/udev/rules.d/ (the guide shows how). udev is the part of Linux that names
+# devices when they are plugged in. For the CH340 USB-serial chip (vendor 1a86, product
+# 7523) inside the ELM327 USB adapter it:
+#   - adds the stable name /dev/obd (next to /dev/ttyUSB0, whose number can change), and
+#   - tells ModemManager (which looks for 4G modems) not to send its modem commands to it.
+# Note: ANY CH340 device plugged in gets this name - the DMS has only this one.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", SYMLINK+="obd", ENV{ID_MM_DEVICE_IGNORE}="1"

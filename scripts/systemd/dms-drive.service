@@ -1,0 +1,21 @@
+# Step 5: start a drive when the Pi powers on (a systemd USER service of the Pi's user, so
+# the Bluetooth speaker and the sound system of the user's session work as in a normal drive).
+# Installed and switched on/off by ./scripts/autostart.sh - not by hand.
+[Unit]
+Description=DMS driver monitor - a drive starts when the Pi powers on
+# (no After=default.target: default.target waits for this unit - that would be a loop)
+After=pipewire.service wireplumber.service
+
+[Service]
+Type=simple
+ExecStartPre=/bin/sleep 15
+ExecStart=%h/driver-monitoring-system/scripts/auto_drive.sh
+Restart=no
+KillSignal=SIGTERM
+# mixed: the stop signal goes to the driver monitor only (as pkill does); it stops its own
+# road program and saves every file. Anything still left after 90 s is killed.
+KillMode=mixed
+TimeoutStopSec=90
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,6 @@
+{
+"about": {"made_by": "by hand",
+"notes": "like Stage 7: learn at any speed, eyes within 30 degrees"},
+"attention": {"learn_min_speed_kmh": 0.0},
+"eyes": {"learn_min_speed_kmh": 0.0, "head_limit_deg": 90.0}
+}

@@ -1,0 +1,28 @@
+# The portal server's own "ID card". It runs on the Mac (later a rented server), NOT on
+# the Pi, so it has its own dependencies and its own virtual environment:
+#   cd ~/driver-monitoring-system/portal/server
+#   python3 -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dms-portal"
+version = "0.9.6"
+description = "DMS portal server: receives drives from the cars, serves the app"
+requires-python = ">=3.9"
+dependencies = [
+    "starlette>=0.37",          # the web framework (FastAPI is built on it)
+    "uvicorn>=0.29",            # the program that runs it and listens on the network
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
